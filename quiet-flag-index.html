@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Quiet Flag — a confidential reporting and support platform for women.">
+<title>Quiet Flag | Your Voice. Your Privacy. Your Strength.</title>
+<style>
+:root{--ink:#24213a;--muted:#77748a;--purple:#6653a6;--purple2:#8b78c7;--lav:#f0edfa;--pink:#f8edf4;--bg:#f8f7fb;--white:#fff;--line:#e9e5f0;--green:#2e806a;--amber:#a66b22;--shadow:0 12px 35px rgba(49,36,85,.08);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.container{width:min(1160px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}
+.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#59468f,#a18ed4);display:grid;place-items:center;color:white;font-size:19px}
+.navlinks{display:flex;align-items:center;gap:24px;color:#625e73;font-size:14px}
+.navlinks a:hover{color:var(--purple)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:var(--purple);color:white;box-shadow:0 7px 17px #6653a626}
+.primary:hover{background:#56438f}
+.secondary{background:var(--lav);color:var(--purple)}
+.outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.danger{background:#fff0f0;color:#a43d4b}
+.iconbtn{border:1px solid var(--line);background:white;border-radius:11px;width:40px;height:40px}
+.hero{padding:78px 0 68px;background:radial-gradient(circle at 85% 20%,#eee8fb 0,transparent 30%),linear-gradient(135deg,#fbfaff,#f8f3f8)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:#eee9f8;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.045em;margin:20px 0}
+.hero h1 span{color:var(--purple)}
+.hero p{font-size:17px;color:#6e6a7f;max-width:590px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0}
+.trustline{display:flex;gap:18px;flex-wrap:wrap;color:#77748a;font-size:12px}
+.trustline span:before{content:"✓";color:var(--green);font-weight:900;margin-right:6px}
+.hero-card{background:white;border:1px solid #ece7f3;border-radius:26px;padding:26px;box-shadow:var(--shadow);transform:rotate(1deg)}
+.hero-card-top{display:flex;justify-content:space-between;align-items:center}
+.shield{width:48px;height:48px;border-radius:16px;background:var(--lav);display:grid;place-items:center;font-size:23px}
+.status-pill{font-size:11px;color:var(--green);background:#eaf6f1;padding:6px 10px;border-radius:99px;font-weight:800}
+.hero-card h3{margin:18px 0 4px}
+.mini-step{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.mini-step:last-child{border:0}
+.stepnum{width:29px;height:29px;border-radius:10px;background:var(--lav);color:var(--purple);display:grid;place-items:center;font-weight:800;font-size:12px}
+section{padding:72px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.section-head h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.03em;margin:10px 0}
+.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;gap:18px}
+.features{grid-template-columns:repeat(4,1fr)}
+.feature,.panel,.stat,.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 5px 18px rgba(49,36,85,.035)}
+.feature .ficon{width:44px;height:44px;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-size:21px}
+.feature h3{font-size:16px;margin:15px 0 5px}
+.feature p{font-size:13px;color:var(--muted);margin:0}
+.how{grid-template-columns:repeat(3,1fr)}
+.how .feature{position:relative}
+.how .stepnum{margin-bottom:13px;width:35px;height:35px}
+.band{background:#f0edf8}
+.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.band h2{font-size:36px;line-height:1.15}
+.checklist{display:grid;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check b{color:var(--green)}
+.cta{background:linear-gradient(120deg,#4f3d83,#7b68b2);color:white;border-radius:25px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta p{color:#e7e1f5;margin-bottom:0}
+footer{padding:35px 0;background:#25213b;color:#e8e3f3}
+.footerrow{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footerrow p{color:#bcb5ce;font-size:13px}
+.footerlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#d4cde2}
+.app-shell{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 72px)}
+.sidebar{background:white;border-right:1px solid var(--line);padding:24px 15px}
+.side-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9b97a8;font-weight:800;padding:15px 12px 7px}
+.side-link{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#68647a;font-size:13px;font-weight:650;margin:3px 0;border:0;background:transparent;width:100%;text-align:left}
+.side-link:hover,.side-link.active{background:var(--lav);color:var(--purple)}
+.app-main{padding:32px;min-width:0}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.app-top h1{font-size:26px;margin:0}
+.user-chip{background:white;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:800;color:var(--purple)}
+.stats{grid-template-columns:repeat(4,1fr);margin-bottom:20px}
+.stat .label{font-size:12px;color:var(--muted)}
+.stat .value{font-size:29px;font-weight:800;margin-top:5px}
+.stat .hint{font-size:11px;color:var(--green)}
+.content-grid{grid-template-columns:1.3fr .7fr}
+.panel h3{margin:0 0 14px}
+.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.quick{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left}
+.quick:hover{border-color:#b9acd9;background:#fbfaff}
+.quick strong{display:block;margin:6px 0 2px}
+.quick span{font-size:12px;color:var(--muted)}
+.notice{background:#f6f2fb;border:1px solid #e8e0f4;padding:15px;border-radius:14px;font-size:13px;margin-top:15px}
+.page{max-width:900px}
+.page h1{margin:0 0 7px}
+.page-intro{color:var(--muted);margin:0 0 23px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:#514d62}
+.field input,.field select,.field textarea{width:100%;border:1px solid #ded9e8;border-radius:11px;padding:12px 13px;background:white;color:var(--ink);outline:none}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px #8b78c71c}
+.form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.stepbar{display:flex;gap:8px;margin:18px 0 24px}
+.stepbar span{height:5px;border-radius:8px;background:#e8e4ef;flex:1}
+.stepbar span.done{background:var(--purple)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tag{display:inline-block;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:800;background:#f0edfa;color:var(--purple)}
+.tag.green{background:#eaf6f1;color:var(--green)}
+.tag.amber{background:#fff4e5;color:var(--amber)}
+.chatbox{height:420px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
+.chatmessages{padding:18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:80%;padding:12px 14px;border-radius:15px;background:#f1eef8;font-size:13px}
+.bubble.me{align-self:flex-end;background:var(--purple);color:white}
+.chatinput{display:flex;padding:12px;border-top:1px solid var(--line);gap:8px}
+.chatinput input{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px}
+.community-post{border-bottom:1px solid var(--line);padding:16px 0}
+.community-post:last-child{border:0}
+.community-post h4{margin:4px 0}
+.post-meta{font-size:11px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:#28233d;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:99;font-size:13px;max-width:340px}
+.modal-backdrop{position:fixed;inset:0;background:#17132988;display:grid;place-items:center;z-index:60;padding:18px}
+.modal{background:white;border-radius:20px;padding:25px;max-width:460px;width:100%;box-shadow:var(--shadow)}
+.modal h3{margin-top:0}
+.chat-fab{position:fixed;right:22px;bottom:22px;border:0;background:var(--purple);color:white;width:55px;height:55px;border-radius:50%;font-size:22px;box-shadow:0 9px 25px #4d3a7c55;z-index:30}
+@media(max-width:900px){
+.features{grid-template-columns:repeat(2,1fr)}
+.hero-grid,.band-grid{grid-template-columns:1fr}
+.hero-card{max-width:540px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.content-grid{grid-template-columns:1fr}
+.app-shell{grid-template-columns:1fr}
+.sidebar{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+.side-label{display:none}
+.side-link{white-space:nowrap;width:auto}
+.app-main{padding:22px}
+.navlinks{display:none}
+}
+@media(max-width:560px){
+.container{width:min(100% - 26px,1160px)}
+.nav{height:64px}
+.nav-actions .outline{display:none}
+.hero{padding:55px 0}
+.features,.how{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}
+.app-main{padding:17px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.cta{padding:25px;display:block}
+.cta .btn{margin-top:18px}
+.app-top{align-items:flex-start;flex-direction:column}
+.quick-actions{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="quietflag.css">
+</head>
+<body>
+
+<header id="siteHeader">
+<div class="container nav">
+<a class="brand" href="#" onclick="showHome();return false"><span class="logo">⚑</span> QUIET FLAG</a>
+<nav class="navlinks">
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#how">How it works</a>
+<a href="#privacy">Privacy</a>
+</nav>
+<div class="nav-actions">
+<button class="btn outline" onclick="showAuth('login')">Log in</button>
+<button class="btn primary" onclick="showAuth('register')">Get started</button>
+</div>
+</div>
+</header>
+
+<main id="landing">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">A confidential support platform</span>
+<h1>Your Voice.<br><span>Your Privacy.</span><br>Your Strength.</h1>
+<p>A supportive digital space for women to report inappropriate behaviour, organise their experiences, and access guidance — with privacy at the centre.</p>
+<div class="hero-actions">
+<button class="btn primary" onclick="showAuth('register')">Get started <span>→</span></button>
+<a class="btn secondary" href="#how">Discover how it works</a>
+</div>
+<div class="trustline">
+<span>Anonymous coded identity</span>
+<span>Secure report handling</span>
+<span>Human review</span>
+</div>
+</div>
+<div class="hero-card">
+<div class="hero-card-top">
+<div class="shield">🛡️</div>
+<span class="status-pill">PRIVACY FIRST</span>
+</div>
+<h3>A guided, confidential journey</h3>
+<p class="muted small">You decide what to share and when to seek support.</p>
+<div class="mini-step"><span class="stepnum">01</span><div><b>Verify eligibility</b><div class="small muted">Privacy-conscious access process</div></div></div>
+<div class="mini-step"><span class="stepnum">02</span><div><b>Receive a coded ID</b><div class="small muted">Use an alias within the platform</div></div></div>
+<div class="mini-step"><span class="stepnum">03</span><div><b>Report or seek support</b><div class="small muted">Choose the path that feels right</div></div></div>
+<div class="mini-step"><span class="stepnum">04</span><div><b>Track updates</b><div class="small muted">Follow your report securely</div></div></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">About Quiet Flag</span>
+<h2>A safer way to be heard</h2>
+<p>Quiet Flag aims to reduce the barriers that can prevent women from raising concerns — including fear of judgement, retaliation, and identity exposure.</p>
+</div>
+<div class="grid features">
+<article class="feature"><div class="ficon">🔒</div><h3>Confidential by design</h3><p>Use a coded identity within the platform, with restricted access to sensitive information.</p></article>
+<article class="feature"><div class="ficon">🧭</div><h3>Guided reporting</h3><p>Step-by-step forms and AI writing assistance help organise an incident description.</p></article>
+<article class="feature"><div class="ficon">🤝</div><h3>Support when needed</h3><p>Access community guidance, counselling requests, and help resources.</p></article>
+<article class="feature"><div class="ficon">⚖️</div><h3>Accountable review</h3><p>Potential repeat patterns can be referred for careful human assessment.</p></article>
+</div>
+</div>
+</section>
+
+<section id="features" class="band">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">Platform features</span>
+<h2>More than a complaint form</h2>
+<p>Connected tools for reporting, guidance, support, and responsible review.</p>
+</div>
+<div class="grid features">
+<article class="feature"><div class="ficon">🪪</div><h3>Anonymous coded ID</h3><p>A platform alias separates the user's visible reporting identity from their verification details.</p></article>
+<article class="feature"><div class="ficon">✨</div><h3>AI complaint assistant</h3><p>Organise events into a clear timeline and editable complaint draft.</p></article>
+<article class="feature"><div class="ficon">💬</div><h3>Interactive chatbot</h3><p>Get help understanding the platform and finding relevant support resources.</p></article>
+<article class="feature"><div class="ficon">📎</div><h3>Evidence submission</h3><p>Attach relevant screenshots and documents to a report for authorised review.</p></article>
+<article class="feature"><div class="ficon">🔎</div><h3>Repeat-pattern screening</h3><p>Potential matches are flagged privately for human review, never treated as proof.</p></article>
+<article class="feature"><div class="ficon">📍</div><h3>Progress tracking</h3><p>View the status and updates of reports submitted through your account.</p></article>
+<article class="feature"><div class="ficon">👭</div><h3>Women's community</h3><p>Share general experiences and encouragement through moderated alias-based spaces.</p></article>
+<article class="feature"><div class="ficon">🌿</div><h3>Counselling desk</h3><p>Request a session or explore guidance and referral resources.</p></article>
+</div>
+</div>
+</section>
+
+<section id="how">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">How it works</span>
+<h2>Simple steps. Your choice at every stage.</h2>
+<p>Quiet Flag is designed to let users seek support even when they are not ready to submit a formal report.</p>
+</div>
+<div class="grid how">
+<article class="feature"><div class="stepnum">1</div><h3>Eligibility check</h3><p>Complete the platform's configured verification process.</p></article>
+<article class="feature"><div class="stepnum">2</div><h3>Receive a coded ID</h3><p>Your platform identity is represented by a unique code.</p></article>
+<article class="feature"><div class="stepnum">3</div><h3>Choose your path</h3><p>Submit a report, use the assistant, or explore support services.</p></article>
+<article class="feature"><div class="stepnum">4</div><h3>Review and submit</h3><p>Check your information and provide consent before submission.</p></article>
+<article class="feature"><div class="stepnum">5</div><h3>Careful assessment</h3><p>Authorised reviewers assess reports and potential repeat patterns.</p></article>
+<article class="feature"><div class="stepnum">6</div><h3>Track updates</h3><p>See permitted status updates through your secure dashboard.</p></article>
+</div>
+</div>
+</section>
+
+<section id="privacy" class="band">
+<div class="container band-grid">
+<div>
+<span class="eyebrow">Privacy and trust</span>
+<h2>Your dignity matters at every step.</h2>
+<p class="muted">Quiet Flag is designed around confidentiality, controlled access, and responsible handling of reports. A coded ID helps protect the identity shown within the platform, but does not mean that identity can never be accessed by an authorised process.</p>
+<button class="btn secondary" onclick="showInfo('Privacy and security','This demonstration explains the intended privacy model. A production deployment must implement encryption, strict access controls, audit logs, secure storage, retention rules, and a reviewed privacy policy.')">Read privacy principles</button>
+</div>
+<div class="checklist">
+<div class="check"><b>✓</b><div><strong>Restricted access</strong><div class="muted small">Sensitive reports are intended for authorised reviewers only.</div></div></div>
+<div class="check"><b>✓</b><div><strong>Identity separation</strong><div class="muted small">Verification records and complaint records should be logically separated.</div></div></div>
+<div class="check"><b>✓</b><div><strong>Human oversight</strong><div class="muted small">A repeat-pattern flag is a prompt for review, not a verdict.</div></div></div>
+<div class="check"><b>✓</b><div><strong>User control</strong><div class="muted small">Users review and consent before submitting their report.</div></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta">
+<div><h2>When you're ready, we're here.</h2><p>Explore the platform or create a demonstration account.</p></div>
+<button class="btn outline" onclick="showAuth('register')">Enter Quiet Flag →</button>
+</div>
+</div>
+</section>
+</main>
+
+<div id="app" class="hidden"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<button class="chat-fab hidden" id="chatFab" title="Open support assistant" onclick="openChat()">✦</button>
+
+<footer id="siteFooter">
+<div class="container footerrow">
+<div>
+<a class="brand" href="#"><span class="logo">⚑</span> QUIET FLAG</a>
+<p>Your Voice. Your Privacy. Your Strength.</p>
+<p class="small">This demonstration is not an emergency response service.</p>
+</div>
+<div class="footerlinks">
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#privacy">Privacy</a>
+<a href="#" onclick="showInfo('Emergency guidance','If you are in immediate danger in India, call 112 or contact local emergency services. Quiet Flag is not monitored as an emergency service.');return false">Emergency guidance</a>
+</div>
+</div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={
+get(k,d){
+try{return JSON.parse(localStorage.getItem('qf_'+k))??d}
+catch{return d}
+},
+set(k,v){localStorage.setItem('qf_'+k,JSON.stringify(v))}
+};
+
+let currentUser=store.get('user',null);
+let complaintStep=1;
+let complaintDraft={};
+
+function toast(msg){
+$('#toastRoot').innerHTML=`<div class="toast">${esc(msg)}</div>`;
+setTimeout(()=>$('#toastRoot').innerHTML='',3200);
+}
+
+function esc(s=''){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function showHome(){
+$('#landing').classList.remove('hidden');
+$('#siteFooter').classList.remove('hidden');
+$('#app').classList.add('hidden');
+$('#siteHeader').classList.remove('hidden');
+$('#chatFab').classList.add('hidden');
+window.scrollTo(0,0);
+}
+
+function showInfo(title,body){
+$('#modalRoot').innerHTML=`
+<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<h3>${esc(title)}</h3>
+<p class="muted">${esc(body)}</p>
+<button class="btn primary" onclick="closeModal()">Close</button>
+</div>
+</div>`;
+}
+
+function closeModal(){
+$('#modalRoot').innerHTML='';
+}
+
+function showAuth(mode){
+$('#modalRoot').innerHTML=`
+<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<button class="iconbtn" style="float:right" onclick="closeModal()">✕</button>
+<span class="eyebrow">Quiet Flag access</span>
+<h2>${mode==='login'?'Welcome back':'Create your account'}</h2>
+<p class="muted small">Demo mode: details stay in this browser only. Do not enter real personal or incident information.</p>
+<form id="authForm">
+<div class="field">
+<label>Email address</label>
+<input type="email" id="authEmail" required placeholder="name@institution.edu">
+</div>
+${mode==='register'?`
+<div class="field" style="margin-top:12px">
+<label>Organisation / institution</label>
+<input id="authOrg" required placeholder="Institution name">
+</div>
+<div class="field" style="margin-top:12px">
+<label>Your role</label>
+<select id="authRole">
+<option>Student</option>
+<option>Employee</option>
+<option>Teaching Faculty</option>
+<option>Administrative Staff</option>
+<option>Research Scholar</option>
+<option>Other</option>
+</select>
+</div>`:''}
+<div class="field" style="margin-top:12px">
+<label>Password</label>
+<input type="password" id="authPass" required minlength="6" placeholder="At least 6 characters">
+</div>
+<button class="btn primary" style="width:100%;margin-top:18px">${mode==='login'?'Log in':'Create demo account'}</button>
+</form>
+<p class="small muted">
+${mode==='login'?'New to Quiet Flag?':'Already registered?'}
+<a style="color:var(--purple);font-weight:800" href="#" onclick="showAuth('${mode==='login'?'register':'login'}');return false">
+${mode==='login'?'Create an account':'Log in'}
+</a>
+</p>
+</div>
+</div>`;
+
+$('#authForm').onsubmit=e=>{
+e.preventDefault();
+let email=$('#authEmail').value.trim();
+let users=store.get('users',{});
+if(mode==='login'&&!users[email]){
+toast('No demo account found. Please register first.');
+return;
+}
+let user=users[email]||{
+email,
+org:$('#authOrg')?.value||'Demo Institution',
+role:$('#authRole')?.value||'User',
+id:'QF-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,7).toUpperCase()
+};
+users[email]=user;
+store.set('users',users);
+store.set('user',user);
+currentUser=user;
+closeModal();
+showApp('dashboard');
+toast('Signed in to the local demonstration.');
+};
+}
+
+function showApp(page){
+$('#landing').classList.add('hidden');
+$('#siteFooter').classList.add('hidden');
+$('#siteHeader').classList.add('hidden');
+$('#app').classList.remove('hidden');
+$('#chatFab').classList.remove('hidden');
+renderApp(page);
+window.scrollTo(0,0);
+}
+
+const navItems=[
+['OVERVIEW','dashboard','▦','Dashboard'],
+['REPORTING','new','＋','New complaint'],
+['REPORTING','reports','▤','My reports'],
+['SUPPORT','assistant','✧','AI complaint assistant'],
+['SUPPORT','chat','☏','Support chatbot'],
+['SUPPORT','community','♡',"Women's community"],
+['SUPPORT','counselling','✚','Counselling desk'],
+['ACCOUNT','privacy','♧','Privacy & safety']
+];
+
+function renderApp(page){
+let reports=store.get('reports',[]).filter(r=>r.owner===currentUser.id);
+$('#app').innerHTML=`
+<div class="app-shell">
+<aside class="sidebar">
+<div class="side-label">Workspace</div>
+${navItems.map(n=>`
+<button class="side-link ${page===n[1]?'active':''}" onclick="showApp('${n[1]}')">
+<span>${n[2]}</span>${n[3]}
+</button>`).join('')}
+<div class="side-label">Account</div>
+<button class="side-link" onclick="logout()">↪ Log out</button>
+<div class="notice small">
+Your coded ID<br><strong>${esc(currentUser.id)}</strong><br>
+<span class="muted">Keep this code private.</span>
+</div>
+</aside>
+<main class="app-main">
+<div class="app-top">
+<div><div class="eyebrow">Confidential workspace</div><h1>${pageTitle(page)}</h1></div>
+<div class="user-chip">${esc(currentUser.id)}</div>
+</div>
+<div id="pageContent">${pageContent(page,reports)}</div>
+</main>
+</div>`;
+}
+
+function pageTitle(p){
+return ({
+dashboard:'Your dashboard',
+new:'Submit a confidential report',
+reports:'Your reports',
+assistant:'AI complaint assistant',
+chat:'Quiet Flag Assistant',
+community:"Women's community",
+counselling:'Counselling and guidance',
+privacy:'Privacy and safety'
+})[p]||'Dashboard';
+}
+
+function pageContent(p,reports){
+if(p==='dashboard')return `
+<div class="grid stats">
+<div class="stat"><div class="label">Reports submitted</div><div class="value">${reports.length}</div><div class="hint">Your account</div></div>
+<div class="stat"><div class="label">Under review</div><div class="value">${reports.filter(r=>['Received','Under Review'].includes(r.status)).length}</div><div class="hint">Status updates</div></div>
+<div class="stat"><div class="label">Resolved / closed</div><div class="value">${reports.filter(r=>['Resolved','Closed'].includes(r.status)).length}</div><div class="hint">Your reports</div></div>
+<div class="stat"><div class="label">Coded identity</div><div class="value" style="font-size:17px">${esc(currentUser.id)}</div><div class="hint">Use within the platform</div></div>
+</div>
+<div class="grid content-grid">
+<div class="panel">
+<h3>What would you like to do?</h3>
+<div class="quick-actions">
+<button class="quick" onclick="showApp('new')">＋<strong>Submit a report</strong><span>Share an incident securely</span></button>
+<button class="quick" onclick="showApp('assistant')">✧<strong>Organise my experience</strong><span>Get help drafting a report</span></button>
+<button class="quick" onclick="showApp('community')">♡<strong>Visit the community</strong><span>Connect through aliases</span></button>
+<button class="quick" onclick="showApp('counselling')">✚<strong>Request counselling</strong><span>Explore support options</span></button>
+</div>
+</div>
+<div class="panel">
+<h3>Need immediate help?</h3>
+<p class="muted small">Quiet Flag is not an emergency response service and is not monitored continuously.</p>
+<div class="notice"><strong>In India: call 112</strong><br>For immediate danger, contact emergency services or a trusted local support person.</div>
+</div>
+</div>
+<div class="panel" style="margin-top:20px"><h3>Recent reports</h3>${reportTable(reports.slice(-4).reverse())}</div>`;
+
+if(p==='new')return complaintForm();
+
+if(p==='reports')return `
+<div class="panel">
+<h3>Report history</h3>
+<p class="muted small">Only reports submitted from this demonstration account appear here.</p>
+${reportTable(reports.slice().reverse())}
+</div>`;
+
+if(p==='assistant')return `
+<div class="page">
+<p class="page-intro">Use this guided writing space to organise your own notes into a clear timeline. This demo uses a local template, not a live AI service.</p>
+<div class="panel">
+<div class="field">
+<label>Describe what you feel comfortable sharing</label>
+<textarea id="aiInput" placeholder="Write in your own words. You can leave out anything you do not want to share."></textarea>
+</div>
+<button class="btn primary" style="margin-top:14px" onclick="generateDraft()">Organise my notes</button>
+<div id="aiOutput"></div>
+</div>
+</div>`;
+
+if(p==='chat')return `
+<div class="page">
+<p class="page-intro">Ask how to use the platform, track a report, or find support resources. This is a basic demo chatbot with predefined guidance.</p>
+${chatMarkup()}
+</div>`;
+
+if(p==='community')return `
+<div class="page">
+<p class="page-intro">A demonstration discussion space. Use an alias and avoid sharing identifying details or naming individuals.</p>
+<div class="panel">
+<div class="field">
+<label>Share a supportive message or general question</label>
+<textarea id="postText" placeholder="Write a respectful community post..."></textarea>
+</div>
+<button class="btn primary" style="margin-top:12px" onclick="addPost()">Publish with alias</button>
+<div id="posts">${renderPosts()}</div>
+</div>
+</div>`;
+
+if(p==='counselling')return `
+<div class="page">
+<p class="page-intro">Request a confidential support appointment. This demonstration records a local request and does not connect to a real counsellor.</p>
+<div class="panel">
+<form id="counselForm" class="form-grid">
+<div class="field">
+<label>Type of support</label>
+<select id="cType">
+<option>Emotional Support</option>
+<option>Workplace Guidance</option>
+<option>College Support</option>
+<option>General Counselling</option>
+<option>Referral to Support Services</option>
+</select>
+</div>
+<div class="field">
+<label>Preferred date</label>
+<input id="cDate" type="date" required min="${new Date().toISOString().slice(0,10)}">
+</div>
+<div class="field">
+<label>Preferred time</label>
+<select id="cTime"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+</div>
+<div class="field full">
+<label>Anything you would like the counsellor to know? (optional)</label>
+<textarea id="cNote"></textarea>
+</div>
+<div class="field full"><button class="btn primary">Submit request</button></div>
+</form>
+<div id="cRequests"></div>
+</div>
+</div>`;
+
+if(p==='privacy')return `
+<div class="page">
+<p class="page-intro">Understand the intended privacy principles and safe use of this platform.</p>
+<div class="panel">
+<h3>Privacy principles</h3>
+<div class="checklist">
+<div class="check"><b>✓</b><span><strong>Coded account identity</strong><br><span class="muted small">Your demo ID is used in this interface.</span></span></div>
+<div class="check"><b>✓</b><span><strong>Consent before submission</strong><br><span class="muted small">Review report details before saving.</span></span></div>
+<div class="check"><b>✓</b><span><strong>Human review of potential patterns</strong><br><span class="muted small">A possible match is not proof of misconduct.</span></span></div>
+</div>
+<div class="notice"><strong>Prototype limitation:</strong> This single-file website stores demo data in your browser's localStorage. It does not provide real authentication, server-side encryption, secure evidence storage, institutional verification, or confidential multi-user access. Do not enter real sensitive information.</div>
+</div>
+</div>`;
+
+return '<div class="panel">Select a section from the sidebar.</div>';
+}
+
+function reportTable(rows){
+if(!rows.length)return '<p class="muted small">No reports yet. When you submit a demonstration report, it will appear here.</p>';
+return `
+<div class="table-wrap">
+<table>
+<thead><tr><th>Reference</th><th>Category</th><th>Submitted</th><th>Status</th></tr></thead>
+<tbody>
+${rows.map(r=>`
+<tr>
+<td><strong>${esc(r.ref)}</strong></td>
+<td>${esc(r.category)}</td>
+<td>${esc(r.date)}</td>
+<td><span class="tag ${r.status==='Resolved'?'green':r.status==='Under Review'?'amber':''}">${esc(r.status)}</span></td>
+</tr>`).join('')}
+</tbody>
+</table>
+</div>`;
+}
+
+function complaintForm(){
+return `
+<div class="page">
+<p class="page-intro">Complete the steps below. Only submit information you are comfortable sharing. This demonstration stores records in this browser only.</p>
+<div class="stepbar">
+<span class="done" id="bar1"></span>
+<span id="bar2"></span>
+<span id="bar3"></span>
+</div>
+<div class="panel" id="complaintStep">${complaintStepHTML()}</div>
+</div>`;
+}
+
+function complaintStepHTML(){
+if(complaintStep===1)return `
+<h3>1. Incident information</h3>
+<div class="form-grid">
+<div class="field">
+<label>Incident category *</label>
+<select id="category">
+<option>Verbal harassment</option>
+<option>Physical harassment</option>
+<option>Sexual harassment</option>
+<option>Workplace misconduct</option>
+<option>Bullying or intimidation</option>
+<option>Online harassment</option>
+<option>Unwanted communication</option>
+<option>Discrimination</option>
+<option>Other inappropriate behaviour</option>
+</select>
+</div>
+<div class="field"><label>Date of incident</label><input type="date" id="incidentDate"></div>
+<div class="field"><label>Approximate time (optional)</label><input type="time" id="incidentTime"></div>
+<div class="field"><label>Location / department</label><input id="location" placeholder="Where did it happen?"></div>
+<div class="field full">
+<label>Describe what happened *</label>
+<textarea id="description" required placeholder="Describe the incident in your own words..."></textarea>
+</div>
+<div class="field full">
+<label>Has anything similar happened before?</label>
+<select id="repeated"><option>No</option><option>Yes</option><option>Not sure</option></select>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn outline" onclick="showApp('dashboard')">Cancel</button>
+<button class="btn primary" onclick="saveComplaintStep1()">Continue →</button>
+</div>`;
+
+if(complaintStep===2)return `
+<h3>2. Person-specific information</h3>
+<p class="muted small">Provide only details you know. These details are not shown publicly in this demo.</p>
+<div class="form-grid">
+<div class="field"><label>Name (if known)</label><input id="personName"></div>
+<div class="field"><label>Designation / role</label><input id="personRole"></div>
+<div class="field"><label>Department / organisation</label><input id="personDept"></div>
+<div class="field"><label>Phone number (optional)</label><input id="personPhone"></div>
+<div class="field full"><label>Social media handle or other identifying details (optional)</label><input id="personOther"></div>
+</div>
+<div class="form-actions">
+<button class="btn outline" onclick="complaintStep=1;refreshComplaint()">← Back</button>
+<button class="btn primary" onclick="saveComplaintStep2()">Continue →</button>
+</div>`;
+
+return `
+<h3>3. Evidence, review and consent</h3>
+<div class="field">
+<label>Attach evidence (optional)</label>
+<input type="file" id="evidence" multiple accept=".png,.jpg,.jpeg,.pdf,.doc,.docx">
+<span class="small muted">Demo only: file names are recorded; files are not uploaded to secure storage.</span>
+</div>
+<div class="notice">
+<strong>Review summary</strong>
+<p class="small">Category: ${esc(complaintDraft.category||'')}<br>Incident date: ${esc(complaintDraft.incidentDate||'Not provided')}<br>Description: ${esc(complaintDraft.description||'')}</p>
+</div>
+<label class="small"><input type="checkbox" id="consent"> I have reviewed this information and consent to submitting this demonstration report.</label>
+<div class="form-actions">
+<button class="btn outline" onclick="complaintStep=2;refreshComplaint()">← Back</button>
+<button class="btn primary" onclick="submitComplaint()">Submit report</button>
+</div>`;
+}
+
+function refreshComplaint(){
+$('#complaintStep').innerHTML=complaintStepHTML();
+[1,2,3].forEach(i=>$('#bar'+i).classList.toggle('done',i<=complaintStep));
+}
+
+function saveComplaintStep1(){
+let d=$('#description').value.trim();
+if(!d){toast('Please add an incident description to continue.');return}
+Object.assign(complaintDraft,{
+category:$('#category').value,
+incidentDate:$('#incidentDate').value,
+incidentTime:$('#incidentTime').value,
+location:$('#location').value,
+description:d,
+repeated:$('#repeated').value
+});
+complaintStep=2;
+refreshComplaint();
+}
+
+function saveComplaintStep2(){
+Object.assign(complaintDraft,{
+personName:$('#personName').value,
+personRole:$('#personRole').value,
+personDept:$('#personDept').value,
+personPhone:$('#personPhone').value,
+personOther:$('#personOther').value
+});
+complaintStep=3;
+refreshComplaint();
+}
+
+function submitComplaint(){
+if(!$('#consent').checked){
+toast('Please confirm consent before submitting.');
+return;
+}
+let files=[...($('#evidence').files||[])].map(f=>f.name);
+let rows=store.get('reports',[]);
+let ref='QFR-'+Date.now().toString().slice(-8);
+rows.push({
+...complaintDraft,
+files,
+ref,
+owner:currentUser.id,
+date:new Date().toLocaleDateString(),
+status:'Received'
+});
+store.set('reports',rows);
+complaintDraft={};
+complaintStep=1;
+showInfo('Report received','Your demonstration report reference is '+ref+'. In a real deployment, it would be stored securely and routed to authorised reviewers. This local demo does not transmit it.');
+showApp('reports');
+}
+
+function generateDraft(){
+let val=$('#aiInput').value.trim();
+if(!val){toast('Enter a few notes first.');return}
+let out=`Incident summary (please review and edit):
+
+${val}
+
+Timeline / date: [Add if known]
+Location: [Add if known]
+People involved: [Add details only if comfortable]
+Witnesses or supporting information: [Add if applicable]
+
+Please check that this draft is accurate before using it. This local demo does not call an AI service.`;
+
+$('#aiOutput').innerHTML=`
+<div class="field" style="margin-top:18px">
+<label>Editable organised draft</label>
+<textarea id="draftResult">${esc(out)}</textarea>
+</div>
+<button class="btn secondary" style="margin-top:10px" onclick="navigator.clipboard?.writeText($('#draftResult').value);toast('Draft copied if clipboard permission is available.')">Copy draft</button>
+<button class="btn primary" style="margin-top:10px" onclick="complaintDraft.description=$('#draftResult').value;complaintStep=1;showApp('new');setTimeout(()=>{$('#description').value=complaintDraft.description},50)">Use in complaint form</button>`;
+}
+
+function chatMarkup(){
+return `
+<div class="chatbox">
+<div class="chatmessages" id="chatMessages">
+<div class="bubble">Hello. I'm the Quiet Flag Assistant. I can explain how the demo works and point you to support resources. What would you like to know?</div>
+</div>
+<div class="chatinput">
+<input id="chatText" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+<button class="btn primary" onclick="sendChat()">Send</button>
+</div>
+</div>`;
+}
+
+function openChat(){showApp('chat')}
+
+function sendChat(){
+let input=$('#chatText');
+let v=input?.value.trim();
+if(!v)return;
+let box=$('#chatMessages');
+box.innerHTML+=`<div class="bubble me">${esc(v)}</div>`;
+let low=v.toLowerCase();
+let reply='I can help explain the Quiet Flag demonstration. You can submit a report, view your report status, use the writing assistant, or request counselling.';
+
+if(low.includes('identity')||low.includes('anonymous'))
+reply='The intended platform uses a coded ID in the user interface. In production, identity verification data must be separated and access tightly controlled. A coded ID does not guarantee absolute anonymity.';
+else if(low.includes('track')||low.includes('status'))
+reply='Open My Reports from your dashboard to view the status of reports submitted by your account.';
+else if(low.includes('emergency')||low.includes('danger'))
+reply='If you are in immediate danger in India, call 112 or contact local emergency services. Quiet Flag is not an emergency response service.';
+else if(low.includes('evidence'))
+reply='The complaint form includes an optional evidence step. This prototype records file names only; production requires secure private file storage.';
+else if(low.includes('counsel'))
+reply='Open Counselling Desk in the dashboard to submit a demonstration request. A live service requires verified counsellors and appointment integration.';
+
+box.innerHTML+=`<div class="bubble">${esc(reply)}</div>`;
+input.value='';
+box.scrollTop=box.scrollHeight;
+}
+
+function renderPosts(){
+let posts=store.get('posts',[]);
+return posts.length
+?posts.slice().reverse().map(p=>`
+<div class="community-post">
+<div class="post-meta">Community member · ${esc(p.date)}</div>
+<p>${esc(p.text)}</p>
+<button class="btn outline small" onclick="toast('Thanks for supporting your community.')">♡ Support</button>
+</div>`).join('')
+:'<p class="muted small" style="margin-top:20px">No posts yet. Start with a supportive message.</p>';
+}
+
+function addPost(){
+let t=$('#postText').value.trim();
+if(!t){toast('Write a message first.');return}
+let posts=store.get('posts',[]);
+posts.push({text:t,date:new Date().toLocaleDateString()});
+store.set('posts',posts);
+$('#posts').innerHTML=renderPosts();
+$('#postText').value='';
+toast('Demo post published with an anonymous alias.');
+}
+
+function logout(){
+store.set('user',null);
+currentUser=null;
+showHome();
+toast('You have logged out.');
+}
+
+document.addEventListener('submit',e=>{
+if(e.target.id==='counselForm'){
+e.preventDefault();
+let arr=store.get('counselling',[]);
+arr.push({
+owner:currentUser.id,
+type:$('#cType').value,
+date:$('#cDate').value,
+time:$('#cTime').value,
+note:$('#cNote').value,
+status:'Request received'
+});
+store.set('counselling',arr);
+$('#cRequests').innerHTML='<div class="notice">Your local demonstration request has been recorded. No counsellor has been notified.</div>';
+toast('Demo counselling request saved.');
+}
+});
+
+// Start on the public landing page. Sign in to open the demo workspace.
+src="quietflag.js" </script>
+</body>
+</html>

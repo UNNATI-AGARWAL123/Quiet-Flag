@@ -1,0 +1,660 @@
+
+/* ==========================================
+   QUIET FLAG - PREMIUM LAVENDER THEME
+   Royal Plum | Lavender | Ivory | Gold
+========================================== */
+
+
+/* ==========================================
+   1. ROOT VARIABLES
+========================================== */
+
+:root {
+    /* PRIMARY BRAND COLORS */
+    --primary: #59446F;
+    --primary-dark: #40304F;
+    --primary-light: #806A96;
+
+    /* BACKGROUND COLORS */
+    --background: #F7F3FA;
+    --surface: #FFFFFF;
+    --surface-soft: #F0E9F5;
+
+    /* LAVENDER COLORS */
+    --rose: #DCCCEB;
+    --rose-light: #EEE6F4;
+
+    /* GOLD COLORS */
+    --gold: #B69A6B;
+    --gold-light: #E6D8BE;
+
+    /* TEXT COLORS */
+    --text: #332C38;
+    --muted: #817787;
+
+    /* BORDERS AND SHADOWS */
+    --border: #E5DCEB;
+    --shadow: 0 12px 35px rgba(89, 68, 111, 0.09);
+
+    /* EXTRA COLORS */
+    --success: #527A63;
+    --danger: #B85C68;
+    --white: #FFFFFF;
+
+    /* TRANSITIONS */
+    --transition: 0.3s ease;
+}
+
+
+/* ==========================================
+   2. GLOBAL RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul,
+ol {
+    padding-left: 22px;
+}
+
+
+/* ==========================================
+   3. NAVIGATION
+========================================== */
+
+#siteHeader {
+    width: 100%;
+    background: rgba(247, 243, 250, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+.nav {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navlinks a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+}
+
+.navlinks a:hover {
+    color: var(--primary-light);
+}
+
+.navlinks a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -6px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.navlinks a:hover::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+
+/* ==========================================
+   4. BUTTONS
+========================================== */
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 5px 15px rgba(89, 68, 111, 0.18);
+}
+
+.btn.primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(64, 48, 79, 0.22);
+}
+
+.btn.outline {
+    background: transparent;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn.outline:hover {
+    background: var(--rose-light);
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   5. GENERAL SECTIONS
+========================================== */
+
+section {
+    padding: 75px 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--primary);
+    line-height: 1.25;
+    font-weight: 750;
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 58px);
+}
+
+h2 {
+    font-size: clamp(27px, 3vw, 38px);
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   6. HERO SECTION
+========================================== */
+
+.hero {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(220, 204, 235, 0.75) 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 85%,
+            rgba(230, 216, 190, 0.25) 0%,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #F7F3FA,
+            #EEE6F4
+        );
+
+    padding: 100px 0;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin: 20px 0 28px;
+    line-height: 1.8;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   7. CARDS AND PANELS
+========================================== */
+
+.card,
+.feature-card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.card:hover,
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--rose);
+    box-shadow: 0 16px 40px rgba(89, 68, 111, 0.13);
+}
+
+.card h3,
+.feature-card h3,
+.panel h3 {
+    color: var(--primary);
+}
+
+.card p,
+.feature-card p,
+.panel p {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   8. GRID LAYOUTS
+========================================== */
+
+.features,
+.feature-grid,
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+
+/* ==========================================
+   9. FORMS
+========================================== */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FFFCFF;
+    color: var(--text);
+    outline: none;
+    margin-top: 7px;
+    transition: var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #A69CAA;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(89, 68, 111, 0.10);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+label {
+    color: var(--primary);
+    font-weight: 650;
+    display: inline-block;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+    background: #F0EDF2;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+/* ==========================================
+   10. BADGES AND HIGHLIGHTS
+========================================== */
+
+.badge {
+    display: inline-block;
+    background: var(--rose-light);
+    color: var(--primary);
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.highlight {
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   11. CALL TO ACTION
+========================================== */
+
+.cta {
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    color: var(--white);
+    padding: 55px 30px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(64, 48, 79, 0.16);
+}
+
+.cta h2,
+.cta p {
+    color: var(--white);
+}
+
+.cta .btn {
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   12. FOOTER
+========================================== */
+
+footer {
+    background: #332C38;
+    color: #F7F3FA;
+    padding: 45px 0;
+}
+
+footer p,
+footer a {
+    color: #DDD4E2;
+}
+
+footer a {
+    transition: var(--transition);
+}
+
+footer a:hover {
+    color: var(--gold-light);
+}
+
+footer h3,
+footer h4 {
+    color: var(--white);
+}
+
+
+/* ==========================================
+   13. TABLES
+========================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--surface-soft);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+td {
+    color: var(--muted);
+}
+
+tr:hover td {
+    background: #FBF8FC;
+}
+
+
+/* ==========================================
+   14. SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B69ACD;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
+
+
+/* ==========================================
+   15. SELECTION
+========================================== */
+
+::selection {
+    background: var(--rose);
+    color: var(--primary-dark);
+}
+
+
+/* ==========================================
+   16. RESPONSIVE DESIGN - TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .features,
+    .feature-grid,
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navlinks {
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+}
+
+
+/* ==========================================
+   17. RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .nav {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .navlinks {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .features,
+    .feature-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 48px 0;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 10px 17px;
+    }
+
+    .card,
+    .feature-card,
+    .panel {
+        padding: 22px;
+    }
+
+    .cta {
+        padding: 40px 20px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}
+
+
+/* ==========================================
+   18. ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
